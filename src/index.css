@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { @apply bg-ink-900 text-paper font-sans antialiased; overflow-x: clip; }
+::selection { background: #e0a23c; color: #0a0e1a; }
+.font-serif { font-feature-settings: 'liga', 'dlig'; }
+*:focus-visible { outline: 2px solid #f0b24a; outline-offset: 2px; border-radius: 6px; }
+
+/* Eski kâğıt dokusu */
+.paper-grain { position: relative; }
+.paper-grain::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Film greni (hareketli) */
+.film-grain { position: absolute; inset: -50%; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-5%,3%)} 40%{transform:translate(4%,-4%)} 60%{transform:translate(-3%,-2%)} 80%{transform:translate(5%,4%)} 100%{transform:translate(0,0)} }
+
+/* Hareketli sahne gradyanı */
+.scene-bg { background-size: 300% 300%; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { 0%{background-position:0% 30%} 50%{background-position:100% 60%} 100%{background-position:40% 100%} }
+.scene-light { animation: sweep 9s ease-in-out infinite alternate; }
+@keyframes sweep { 0%{transform:translateX(-30%) rotate(8deg);opacity:.25} 100%{transform:translateX(30%) rotate(-4deg);opacity:.55} }
+.float-slow { animation: floaty 7s ease-in-out infinite alternate; }
+@keyframes floaty { 0%{transform:translateY(0)} 100%{transform:translateY(-14px)} }
+.dust { animation: dust linear infinite; }
+@keyframes dust { 0%{transform:translateY(20px);opacity:0} 20%{opacity:.8} 100%{transform:translateY(-140px);opacity:0} }
+
+/* Sayfa geçişi */
+.page-fade { animation: pageIn .55s ease both; }
+@keyframes pageIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+/* Scroll ile belirme */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Kalp animasyonu */
+.heart-pop { animation: heartPop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes heartPop { 0%{transform:scale(1)} 40%{transform:scale(1.45)} 100%{transform:scale(1)} }
+.heart-burst span { position:absolute; left:50%; top:50%; width:5px; height:5px; border-radius:9999px; background:#f2557a; animation: burst .6s ease-out forwards; }
+@keyframes burst { from{transform:translate(-50%,-50%) rotate(var(--r)) translateY(0);opacity:1} to{transform:translate(-50%,-50%) rotate(var(--r)) translateY(-18px);opacity:0} }
+
+/* Toast */
+.toast-in { animation: toastIn .35s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes toastIn { from{opacity:0;transform:translate(-50%,16px)} to{opacity:1;transform:translate(-50%,0)} }
+
+/* Kitap sırtı */
+.spine { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* Yükleme */
+.shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+.spin-slow { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg) } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
