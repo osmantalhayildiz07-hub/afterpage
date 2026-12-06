@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import Shelf from './pages/Shelf.jsx'
 import BookWorld from './pages/BookWorld.jsx'
 import Explore from './pages/Explore.jsx'
+import Trailers from './pages/Trailers.jsx'
 import { getBook } from './data/mock.js'
 
 export const AppCtx = createContext(null)
@@ -12,11 +13,12 @@ export const useApp = () => useContext(AppCtx)
 
 const TABS = ['dunya', 'tartismalar', 'videolar', 'uret']
 
-// Bağlantılar yalnızca düz #ad biçiminde: #kitaplar, #kesfet, #kitap-dracula, #kitap-dracula--uret
+// Bağlantılar yalnızca düz #ad biçiminde: #kitaplar, #kesfet, #tanitim-videolari, #kitap-dracula, #kitap-dracula--uret
 function parseHash() {
   const h = decodeURIComponent(window.location.hash.replace(/^#/, ''))
   if (h === 'kitaplar') return { page: 'kitaplar' }
   if (h === 'kesfet') return { page: 'kesfet' }
+  if (h === 'tanitim-videolari') return { page: 'tanitim-videolari' }
   if (h.startsWith('kitap-')) {
     const [id, tab] = h.slice(6).split('--')
     if (getBook(id)) return { page: 'kitap', id, tab: TABS.includes(tab) ? tab : 'dunya' }
@@ -24,7 +26,7 @@ function parseHash() {
   return { page: 'home' }
 }
 function toHash(r) {
-  if (r.page === 'kitaplar' || r.page === 'kesfet') return '#' + r.page
+  if (['kitaplar', 'kesfet', 'tanitim-videolari'].includes(r.page)) return '#' + r.page
   if (r.page === 'kitap') return '#kitap-' + r.id + (r.tab && r.tab !== 'dunya' ? '--' + r.tab : '')
   return '#'
 }
@@ -64,6 +66,7 @@ export default function App() {
   let page
   if (route.page === 'kitaplar') page = <Shelf />
   else if (route.page === 'kesfet') page = <Explore />
+  else if (route.page === 'tanitim-videolari') page = <Trailers />
   else if (route.page === 'kitap') page = <BookWorld id={route.id} tab={route.tab} extra={extra} />
   else page = <Home extra={extra} />
 

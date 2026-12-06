@@ -228,6 +228,20 @@ export default function Home({ extra }) {
         </div>
       </section>
 
+      {/* TANITIM VİDEOLARI */}
+      <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pb-24">
+        <Reveal className="rounded-3xl overflow-hidden border border-amber/20 bg-[radial-gradient(ellipse_at_80%_20%,#3a2412,#0e1322_70%)] p-8 sm:p-12 flex flex-col md:flex-row gap-8 md:items-center justify-between">
+          <div className="max-w-2xl">
+            <p className="font-serif italic text-amber-glow text-lg mb-2">Tanıtım videoları</p>
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.05]" style={{ textWrap: 'balance' }}>Kapağından açılan, sinematik kitap fragmanları.</h2>
+            <p className="mt-4 text-paper-dim text-lg">Kitabın kapağı açılıyor, sayfalarından dünyası yükseliyor. QR kodla ya da sosyal medyada paylaşılacak dikey fragmanlar.</p>
+          </div>
+          <button onClick={() => navigate({ page: 'tanitim-videolari' })} className="shrink-0 h-12 px-6 rounded-full bg-amber text-ink-900 font-semibold hover:bg-amber-glow transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
+            Fragmanlara git <ArrowRight className="w-4 h-4" />
+          </button>
+        </Reveal>
+      </section>
+
       {/* YAYINCILAR */}
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,#efe4cc,#e2d3b2)] text-ink-900">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-24 grid gap-12 lg:grid-cols-2 items-center">

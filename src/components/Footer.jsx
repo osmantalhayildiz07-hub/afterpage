@@ -15,6 +15,7 @@ export default function Footer() {
           <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-glow w-fit">Hakkımızda</a>
           <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-glow w-fit">İletişim</a>
           <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-amber-glow w-fit">Yayıncılar için</a>
+          <a href="#tanitim-videolari" className="hover:text-amber-glow w-fit">Tanıtım videoları</a>
         </div>
         <div>
           <span className="text-paper font-medium text-sm">Bizi takip et</span>

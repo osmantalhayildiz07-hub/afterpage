@@ -20,6 +20,7 @@ const links = [
   { label: 'Ana sayfa', r: { page: 'home' } },
   { label: 'Kitaplar', r: { page: 'kitaplar' } },
   { label: 'Keşfet', r: { page: 'kesfet' } },
+  { label: 'Tanıtım videoları', r: { page: 'tanitim-videolari' } },
 ]
 
 export default function Navbar() {
