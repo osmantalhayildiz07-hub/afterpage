@@ -1,16 +1,16 @@
 import React from 'react'
-import { BookOpen, Images, Clapperboard, QrCode, Share2, Feather, Film, ExternalLink, ArrowRight } from 'lucide-react'
+import { BookOpen, Images, Clapperboard, QrCode, Share2, Feather, Film, ArrowRight } from 'lucide-react'
 import { Reveal } from '../components/ui.jsx'
+import Bookcase from '../components/Bookcase.jsx'
 import { useApp } from '../App.jsx'
 
-// CinePage'in fragmanlarının durduğu Fragman Kitaplığı (claude.ai artifact'ı)
-export const LIBRARY_URL = 'https://claude.ai/artifact/QL16tp5JbXGfxGYTxgK6ZD?sk=_AVAV2nL1KYNs5nxKttsfQ'
+const toLibrary = (e) => { e.preventDefault(); document.getElementById('kitaplik')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
 
 function LibraryButton({ className = '', light }) {
   return (
-    <a href={LIBRARY_URL} target="_blank" rel="noopener noreferrer"
+    <a href="#kitaplik" onClick={toLibrary}
       className={`inline-flex items-center gap-2 h-12 px-6 rounded-full font-semibold transition-all hover:-translate-y-0.5 ${light ? 'bg-ink-900 text-paper' : 'bg-amber text-ink-900 hover:bg-amber-glow shadow-lg shadow-amber/25'} ${className}`}>
-      Fragman Kitaplığı'nı aç <ExternalLink className="w-4 h-4" />
+      Fragman Kitaplığı'na in <ArrowRight className="w-4 h-4 rotate-90" />
     </a>
   )
 }
@@ -85,11 +85,12 @@ export default function Trailers() {
                 Nasıl üretiliyor?
               </a>
             </div>
-            <p className="mt-4 text-xs text-paper-faint">Fragman Kitaplığı yeni sekmede açılır. Rafta bir kitaba tıklayınca fragmanı oynar.</p>
           </div>
           <Reveal><PhoneDemo /></Reveal>
         </div>
       </section>
+
+      <div id="kitaplik" className="scroll-mt-16"><Bookcase /></div>
 
       <section id="nasil" className="scroll-mt-20 max-w-[1240px] mx-auto px-4 sm:px-6 py-24">
         <Reveal className="max-w-2xl mb-12">
