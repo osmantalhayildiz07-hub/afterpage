@@ -7,5 +7,6 @@ export const trailers = [
   { id: 'babil', title: 'Babil', author: 'R. F. Kuang', color: '#8e2b25', video: 'babil.mp4' },
   { id: 'simsek-hirsizi', title: 'Şimşek Hırsızı', author: 'Rick Riordan', color: '#1f3346', video: 'simsek-hirsizi.mp4' },
   { id: 'ben-robot', title: 'Ben, Robot', author: 'Isaac Asimov', color: '#b5562a', video: 'ben-robot.mp4' },
+  { id: 'ogullar-ve-rencide-ruhlar', title: 'Oğullar ve Rencide Ruhlar', author: 'Alper Canıgüz', color: '#5f6b2e', video: 'ogullar-ve-rencide-ruhlar.mp4' },
   { id: 'katabasis', title: 'Katabasis', author: 'R. F. Kuang', color: '#3a2a22', video: '' },
 ]
